@@ -45,7 +45,7 @@ Registros del dominio:
 
 Se usan VirtualBox, Vagrant y Git en Windows. Para editar los ficheros se usa Visual Studio Code, guardando siempre en **UTF-8** con saltos de línea **LF**.
 
-![Versiones instaladas](capturas/01-versiones.png)
+![Versiones instaladas](capturas/01-versiones.jpg)
 
 ## 4. Estructura del proyecto
 
@@ -81,11 +81,11 @@ El `Vagrantfile` crea las tres máquinas con `debian/bookworm64` y ejecuta un sc
 
 Durante la provisión de ns1 se comprueba la sintaxis de las zonas con `named-checkzone`:
 
-![named-checkzone OK](capturas/03-checkzone-ns1.png)
+![named-checkzone OK](capturas/03-checkzone-ns1.jpg)
 
 Las tres máquinas funcionando:
 
-![vagrant status](capturas/04-vagrant-status.png)
+![vagrant status](capturas/04-vagrant-status.jpg)
 
 ## 6. Configuración de BIND
 
@@ -169,19 +169,19 @@ El script `test.sh` consulta con `dig` todos los registros en los dos servidores
 vagrant ssh cliente -c "bash /vagrant/test.sh"
 ```
 
-![test.sh en ns1](capturas/06-test-ns1.png)
+![test.sh en ns1](capturas/06-test-ns1.jpg)
 
-![test.sh en ns2](capturas/07-test-ns2.png)
+![test.sh en ns2](capturas/07-test-ns2.jpg)
 
 Todas las pruebas dan `[OK]` también en ns2, lo que demuestra que ha recibido las zonas de ns1.
 
 Consulta completa con `dig` del alias `www`. Aparece el CNAME, la IP de server1 y el flag `aa` (respuesta autoritativa):
 
-![dig www](capturas/08-dig-www.png)
+![dig www](capturas/08-dig-www.jpg)
 
 Consulta con `nslookup` al servidor secundario:
 
-![nslookup ns2](capturas/09-nslookup-ns2.png)
+![nslookup ns2](capturas/09-nslookup-ns2.jpg)
 
 ## 9. Reenvío y caché
 
@@ -191,14 +191,14 @@ Se consulta dos veces un dominio externo (`iana.org`):
 vagrant ssh cliente -c "dig @192.168.57.10 iana.org +noall +answer +stats; dig @192.168.57.10 iana.org +noall +answer +stats"
 ```
 
-![Reenvío y caché](capturas/10-reenvio-cache.png)
+![Reenvío y caché](capturas/10-reenvio-cache.jpg)
 
 - **1ª consulta:** ns1 no conoce el dominio y se lo reenvía a 1.1.1.1. Tarda unos milisegundos.
 - **2ª consulta:** la respuesta sale de la caché de ns1, con *Query time* de 0 ms y el TTL algo menor.
 
 Configuración de reenvío cargada por BIND:
 
-![forwarders](capturas/11-forwarders.png)
+![forwarders](capturas/11-forwarders.jpg)
 
 ## 10. Transferencia de zona
 
@@ -206,11 +206,11 @@ Configuración de reenvío cargada por BIND:
 
 En ns2 se ve que recibió las zonas de ns1:
 
-![Log ns2](capturas/12-log-transfer-ns2.png)
+![Log ns2](capturas/12-log-transfer-ns2.jpg)
 
 En ns1 se ve que envió las zonas a ns2 (192.168.57.11):
 
-![Log ns1](capturas/13-log-transfer-ns1.png)
+![Log ns1](capturas/13-log-transfer-ns1.jpg)
 
 ### AXFR desde el secundario: permitido
 
@@ -218,7 +218,7 @@ En ns1 se ve que envió las zonas a ns2 (192.168.57.11):
 vagrant ssh ns2 -c "dig @192.168.57.10 antoniotorres.test AXFR"
 ```
 
-![AXFR desde ns2](capturas/14-axfr-ns2-ok.png)
+![AXFR desde ns2](capturas/14-axfr-ns2-ok.jpg)
 
 ### AXFR desde otro equipo de la red: denegado
 
@@ -226,16 +226,16 @@ vagrant ssh ns2 -c "dig @192.168.57.10 antoniotorres.test AXFR"
 vagrant ssh cliente -c "dig @192.168.57.10 antoniotorres.test AXFR"
 ```
 
-![AXFR desde cliente](capturas/15-axfr-cliente-denegado.png)
+![AXFR desde cliente](capturas/15-axfr-cliente-denegado.jpg)
 
 ns1 registra el rechazo en su log:
 
-![Log denied](capturas/16-log-denied.png)
+![Log denied](capturas/16-log-denied.jpg)
 
 ## 11. Control de versiones
 
 El proyecto se ha ido subiendo a GitHub con un commit por cada parte. El `.gitignore` excluye la carpeta `.vagrant/`, que contiene datos locales de las máquinas, entre ellos claves privadas. Después de `vagrant up` la carpeta no aparece en `git status`:
 
-![Repositorio](capturas/02-repo-github.png)
+![Repositorio](capturas/02-repo-github.jpg)
 
-![gitignore](capturas/05-gitignore-ok.png)
+![gitignore](capturas/05-gitignore-ok.jpg)
