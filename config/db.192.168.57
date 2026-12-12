@@ -1,0 +1,28 @@
+; =====================================================================
+; db.192.168.57 - Zona INVERSA de la red 192.168.57.0/24
+; Traduce IPs a nombres con registros PTR
+; =====================================================================
+
+$TTL 86400
+; Los números de abajo se completan con este origen.
+; Ejemplo: 100 -> 100.57.168.192.in-addr.arpa (la IP 192.168.57.100)
+$ORIGIN 57.168.192.in-addr.arpa.
+
+@   IN  SOA ns1.antoniotorres.test. admin.antoniotorres.test. (
+        2026121201  ; Serial
+        3600        ; Refresh
+        1800        ; Retry
+        604800      ; Expire
+        86400 )     ; TTL negativo
+
+; ---------- Servidores de nombres ----------
+@    IN  NS   ns1.antoniotorres.test.
+@    IN  NS   ns2.antoniotorres.test.
+
+; ---------- Registros PTR (último número de la IP -> nombre) ----------
+; Los nombres terminan en punto porque son completos (FQDN)
+10   IN  PTR  ns1.antoniotorres.test.
+11   IN  PTR  ns2.antoniotorres.test.
+100  IN  PTR  server1.antoniotorres.test.
+101  IN  PTR  server2.antoniotorres.test.
+102  IN  PTR  mail.antoniotorres.test.

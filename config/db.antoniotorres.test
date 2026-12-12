@@ -1,0 +1,36 @@
+; =====================================================================
+; db.antoniotorres.test - Zona DIRECTA del dominio antoniotorres.test
+; Fichero maestro: solo está en ns1. ns2 recibe una copia por AXFR
+; =====================================================================
+
+; Tiempo (en segundos) que otros servidores guardan en caché estos registros: 1 día
+$TTL 86400
+; Dominio que se añade a los nombres que no terminan en punto
+$ORIGIN antoniotorres.test.
+
+; SOA: ns1 es el servidor primario. "admin.antoniotorres.test." es el
+; correo del administrador (admin@antoniotorres.test)
+@   IN  SOA ns1.antoniotorres.test. admin.antoniotorres.test. (
+        2026121201  ; Serial (AAAAMMDDNN): se sube en cada cambio para que ns2 lo copie
+        3600        ; Refresh: ns2 comprueba si hay cambios cada hora
+        1800        ; Retry: si no contacta con ns1, reintenta a los 30 min
+        604800      ; Expire: ns2 deja de responder si pasa 7 días sin contactar
+        86400 )     ; TTL negativo: tiempo en caché de las respuestas "no existe"
+
+; ---------- Servidores de nombres de la zona ----------
+@        IN  NS     ns1.antoniotorres.test.
+@        IN  NS     ns2.antoniotorres.test.
+
+; ---------- Servidor de correo (prioridad 10) ----------
+@        IN  MX     10 mail.antoniotorres.test.
+
+; ---------- Registros A (nombre -> IP) ----------
+ns1      IN  A      192.168.57.10
+ns2      IN  A      192.168.57.11
+server1  IN  A      192.168.57.100
+server2  IN  A      192.168.57.101
+mail     IN  A      192.168.57.102
+
+; ---------- Alias ----------
+; www.antoniotorres.test es otro nombre de server1.antoniotorres.test
+www      IN  CNAME  server1
