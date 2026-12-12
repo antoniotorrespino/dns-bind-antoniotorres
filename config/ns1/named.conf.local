@@ -1,0 +1,21 @@
+// =====================================================================
+// named.conf.local de ns1 - Zonas de las que ns1 es MAESTRO (primario)
+// =====================================================================
+
+// Zona directa: traduce nombres a IPs
+zone "antoniotorres.test" {
+    type master;
+    file "/var/lib/bind/db.antoniotorres.test";
+    // Solo ns2 puede pedir la transferencia completa de la zona (AXFR)
+    allow-transfer { 192.168.57.11; };
+    // Avisa a ns2 cuando la zona cambia, para que se actualice
+    also-notify { 192.168.57.11; };
+};
+
+// Zona inversa: traduce IPs de la red 192.168.57.0/24 a nombres
+zone "57.168.192.in-addr.arpa" {
+    type master;
+    file "/var/lib/bind/db.192.168.57";
+    allow-transfer { 192.168.57.11; };
+    also-notify { 192.168.57.11; };
+};

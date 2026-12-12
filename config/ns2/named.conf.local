@@ -1,0 +1,20 @@
+// =====================================================================
+// named.conf.local de ns2 - Zonas de las que ns2 es ESCLAVO (secundario)
+// ns2 no tiene los ficheros de zona: los copia de ns1 por transferencia
+// =====================================================================
+
+// Copia de la zona directa
+zone "antoniotorres.test" {
+    type slave;
+    // BIND crea este fichero solo al recibir la zona; no se edita a mano
+    file "/var/lib/bind/db.antoniotorres.test";
+    // Servidor maestro del que se descarga la zona
+    masters { 192.168.57.10; };
+};
+
+// Copia de la zona inversa
+zone "57.168.192.in-addr.arpa" {
+    type slave;
+    file "/var/lib/bind/db.192.168.57";
+    masters { 192.168.57.10; };
+};
